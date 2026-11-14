@@ -63,7 +63,6 @@ const identities = [
 let currentQuestion = 0;
 let scores = [0, 0, 0];
 
-// HTML sections
 const welcome = document.getElementById("welcome");
 const quiz = document.getElementById("quiz");
 const results = document.getElementById("results");
@@ -74,7 +73,6 @@ function showScreen(screen) {
   results.hidden = screen !== results;
 }
 
-// Start assessment
 document.getElementById("start-btn")
   .addEventListener("click", () => {
     currentQuestion = 0;
@@ -83,7 +81,6 @@ document.getElementById("start-btn")
     showQuestion();
   });
 
-// Display current question
 function showQuestion() {
   const current = questions[currentQuestion];
 
@@ -110,7 +107,6 @@ function showQuestion() {
   });
 }
 
-// Record response and continue
 function selectAnswer(index) {
   scores[index]++;
   currentQuestion++;
@@ -122,7 +118,6 @@ function selectAnswer(index) {
   }
 }
 
-// Calculate final classification
 function showResults() {
   const highestScore = Math.max(...scores);
   const identityIndex = scores.indexOf(highestScore);
@@ -137,7 +132,6 @@ function showResults() {
   showScreen(results);
 }
 
-// Restart the assessment
 document.getElementById("restart-btn")
   .addEventListener("click", () => {
     currentQuestion = 0;
