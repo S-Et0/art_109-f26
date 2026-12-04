@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Essence | The Human Marketplace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+
+    <header>
+
+        <div class="announcement-bar">
+            <p>A beautiful change is just one drop away. ♡</p>
+        </div>
+
+        <nav class="navbar" aria-label="Main navigation">
+
+            <div class="nav-links">
+                <a href="#collection">Discover</a>
+                <a href="#philosophy">Our Philosophy</a>
+            </div>
+
+            <a href="#home" class="logo">essence.</a>
+
+            <a href="#your-collection" class="bag-button" id="bag-button">
+                Your Collection
+                (<span id="bag-count">0</span>)
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <picture class="hero-image">
+
+                <source media="(max-width: 768px)" srcset="images/hero-1080x1920.jpg">
+                <img src="images/hero.jpg" alt="flowers and water">
+
+            </picture>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">The Art of Becoming</p>
+
+                <h1>Get everything you've ever wanted.</h1>
+
+                <p class="hero-description">
+                    Love a little deeper. Dream a little bigger.
+                    Become the person you've always imagined.
+                </p>
+
+                <a href="#collection" class="primary-button">
+                    Discover your new self
+                </a>
+
+            </div>
+
+
+        </section>
+
+        <section class="collection-section" id="collection">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">Curated for You</p>
+
+                <h2>The Becoming Collection</h2>
+
+                <p class="section-description">
+                    Six essences. Infinite possibilities.
+                    One extraordinary you.
+                </p>
+
+                <p>
+                    Discover a collection of transformative experiences,
+                    thoughtfully crafted to bring you closer to the life
+                    you've always imagined.
+                </p>
+
+            </div>
+
+            <div class="product-grid">
+
+                <!-- loved-->
+
+                <article class="product-card">
+
+                    <img src="images/loved.jpg" alt="elixir bottle surrounded by pink hearts and clouds"
+                        class="product-image" loading="lazy">
+
+                    <div class="product-content">
+
+                        <h3>Loved.</h3>
+
+                        <p class="product-benefit">
+                            Unconditional Love
+                        </p>
+
+                        <p class="product-description">
+                            Never again question whether you are good enough.
+                            Surround yourself with an affection that never
+                            falters, never fades, and never leaves.
+                        </p>
+
+                        <details class="product-details">
+
+                            <summary>Your personal investment</summary>
+
+                            <p>Your emotional independence.</p>
+
+                        </details>
+
+                        <button class="add-button" data-product="loved">
+                            Make it yours
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- bliss-->
+
+                <article class="product-card">
+
+                    <img src="images/bliss.jpg"
+                        alt="elixir bottle surrounded by lights that form the silhouette of a person meditating"
+                        class="product-image" loading="lazy">
+
+                    <div class="product-content">
+
+                        <h3>Bliss.</h3>
+
+                        <p class="product-benefit">
+                            Permanent Happiness
+                        </p>
+
+                        <p class="product-description">
+                            Imagine a life untouched by your sorrows.
+                            Welcome a continuous warmth that permeates into every moment,
+                            lose your worries and embrace a life of unending joy.
+                        </p>
+
+                        <details class="product-details">
+
+                            <summary>Your personal investment</summary>
+
+                            <p>Your ability to grieve.</p>
+
+                        </details>
+
+                        <button class="add-button" data-product="bliss">
+                            Make it yours
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- belong -->
+
+                <article class="product-card">
+
+                    <img src="images/belong.jpg"
+                        alt="green elixir bottle surrounded by paper figures holding hands in a circle"
+                        class="product-image" loading="lazy">
+
+                    <div class="product-content">
+
+
+                        <h3>Belong.</h3>
+
+                        <p class="product-benefit">
+                            Universal Acceptance
+                        </p>
+
+                        <p class="product-description">
+                            Effortlessly find your place in the world, and
+                            become someone who is always welcomed into any circle. You will never again feel like an
+                            outsider,
+                            and you will always be embraced by every heart you encounter.
+                        </p>
+
+                        <details class="product-details">
+
+                            <summary>Your personal investment</summary>
+
+                            <p>Your individuality.</p>
+
+                        </details>
+
+                        <button class="add-button" data-product="belong">
+                            Make it yours
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- serenity -->
+
+                <article class="product-card">
+
+                    <img src="images/serenity.jpg" alt="A purple elixir bottle floating on a tranquil lake."
+                        class="product-image" loading="lazy">
+
+                    <div class="product-content">
+
+                        <h3>Serenity.</h3>
+
+                        <p class="product-benefit">
+                            A Quiet and Peaceful Mind
+                        </p>
+
+                        <p class="product-description">
+                            Release the endless chatter of your mind and embrace a profound sense of inner calm.
+                            Never again will you feel the stress of the world weighing you down. Discover silent clarity
+                            in a gentler world.
+                        </p>
+
+                        <details class="product-details">
+
+                            <summary>Your personal investment</summary>
+
+                            <p>Your curiosity.</p>
+
+                        </details>
+
+                        <button class="add-button" data-product="serenity">
+                            Make it yours
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- radiance -->
+
+                <article class="product-card">
+
+                    <img src="images/radiance.jpg"
+                        alt="golden elixir bottle framed by a mirror and surrounded by a halo of light"
+                        class="product-image" loading="lazy">
+
+                    <div class="product-content">
+
+                        <h3>Radiance.</h3>
+
+                        <p class="product-benefit">
+                            Perfect Confidence
+                        </p>
+
+                        <p class="product-description">
+                            See yourself without the filter of self-doubt. Walk through life
+                            with unshakable confidence and unwavering certainty in who you are and everything you do.
+                        </p>
+
+                        <details class="product-details">
+
+                            <summary>Your personal investment</summary>
+
+                            <p>Your ability to see yourself clearly.</p>
+
+                        </details>
+
+                        <button class="add-button" data-product="radiance">
+                            Make it yours
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- evermore -->
+
+                <article class="product-card">
+
+                    <img src="images/evermore.jpg"
+                        alt="Amber elixir bottle surrounded by an infinite loop and pink roses" class="product-image"
+                        loading="lazy">
+
+                    <div class="product-content">
+
+                        <h3>Evermore.</h3>
+
+                        <p class="product-benefit">
+                            Eternal Youth
+                        </p>
+
+                        <p class="product-description">
+                            Remain forever frozen in the beauty of this moment. Preserve who you are
+                            today, untouched by the passage of time, and never again feel the sting
+                            of aging or the loss of your vitality.
+                        </p>
+
+                        <details class="product-details">
+
+                            <summary>Your personal investment</summary>
+
+                            <p>Your ability to learn and grow.</p>
+
+                        </details>
+
+                        <button class="add-button" data-product="evermore">
+                            Make it yours
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+
+        </section>
+
+        <section class="shopping-collection" id="your-collection">
+
+            <div class="section-heading">
+                <p class="eyebrow">Your Personal Journey</p>
+                <h2>Your Collection</h2>
+                <p>Every transformation begins with letting go.</p>
+            </div>
+
+            <div id="collection-items" aria-live="polite">
+                <p class="empty-message">
+                    Your collection is waiting to be discovered.
+                </p>
+            </div>
+
+            <div class="collection-total">
+                <h3>Total Personal Investment</h3>
+                <p><span id="total-investment">0</span> personal qualities</p>
+            </div>
+
+            <button class="primary-button" id="checkout-button" type="button" disabled>
+                Begin Transformation
+            </button>
+
+            <p class="collection-note">
+                Some parts of you were never meant to come along.
+            </p>
+            <p class="transaction-disclaimer">
+                This is a fictional exchange. No money or personal information is required.
+            </p>
+
+        </section>
+
+        <section class="transformation-summary" id="transformation-summary" aria-labelledby="transformation-title">
+
+            <div class="transformation-content">
+                <p class="eyebrow">Your New Beginning</p>
+                <h2 id="transformation-title">Your Transformation Summary</h2>
+                <p id="transformation-message" aria-live="polite">
+                    Your journey to becoming begins with you.
+                </p>
+
+                <div class="transformation-receipt">
+                    <div class="receipt-section">
+                        <h3>Everything you've welcomed</h3>
+                        <ul id="acquired-experiences">
+                            <li>No experiences acquired yet.</li>
+                        </ul>
+                    </div>
+
+                    <div class="receipt-section">
+                        <h3>Everything you've left behind</h3>
+                        <ul id="surrendered-qualities">
+                            <li>No qualities surrendered yet.</li>
+                        </ul>
+                    </div>
+
+                    <div class="identity-inventory">
+                        <h3>Original qualities retained</h3>
+                        <p id="remaining-count">6 of 6</p>
+                        <progress id="identity-progress" value="6" max="6"
+                            aria-label="Original qualities retained"></progress>
+                        <ul id="remaining-qualities">
+                            <li>Emotional independence</li>
+                            <li>Ability to grieve</li>
+                            <li>Individuality</li>
+                            <li>Curiosity</li>
+                            <li>Ability to see yourself clearly</li>
+                            <li>Ability to learn and grow</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="final-message">
+                    <h2 id="final-heading">Your future awaits.</h2>
+                    <p id="final-description">Become everything you've ever dreamed of.</p>
+                    <p class="brand-signature">With love, Essence. ♡</p>
+                </div>
+
+                <button class="primary-button" id="restart-button" type="button">
+                    Begin Again
+                </button>
+            </div>
+
+        </section>
+
+        <section class="philosophy-section" id="philosophy">
+
+            <div class="philosophy-content">
+
+                <p class="eyebrow">The Essence Philosophy</p>
+
+                <h2>You deserve everything.</h2>
+
+                <p>Why leave your happiness to chance?</p>
+
+                <p>
+                    At Essence, we believe that the life you've always
+                    dreamed of shouldn't be beyond your reach.
+                    Our carefully crafted essences make personal
+                    transformation as effortless as a single drop.
+                </p>
+
+                <p class="philosophy-message">
+                    Leave behind what no longer serves you.
+                    Exchange it for beautiful perfection.
+                </p>
+
+                <p class="brand-signature">
+                    With love, Essence. ♡
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="footer-brand">
+
+            <a href="#home" class="logo">essence.</a>
+
+            <p>Made for the ideal you.</p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="#collection">Discover</a>
+            <a href="#philosophy">Our Philosophy</a>
+            <a href="#artwork-info">About the Artwork</a>
+
+        </div>
+
+        <div class="artwork-info" id="artwork-info">
+
+            <p>
+                The Human Marketplace &mdash;
+                An interactive web-based artwork, Art 109 fall 2026.
+            </p>
+
+            <p>
+                Essence is a fictional brand.
+                No actual products or transactions exist.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

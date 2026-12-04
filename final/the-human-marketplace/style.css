@@ -1,0 +1,625 @@
+/* 1. Design tokens and global styles */
+:root {
+    --pearl: #fff7fb;
+    --rose: #f4c9da;
+    --lavender: #ded1eb;
+    --aqua: #b9dfea;
+    --gold: #c79b58;
+    --plum: #50334f;
+    --muted-plum: #755570;
+    --line: #dfcddd;
+    --heading: 'Cormorant Garamond', Georgia, serif;
+    --body: 'DM Sans', Arial, sans-serif;
+    --shadow: 0 12px 35px rgba(80, 51, 79, .09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--pearl);
+    color: var(--plum);
+    font-family: var(--body);
+    line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--heading);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 .65rem;
+}
+
+h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-style: italic;
+}
+
+h2 {
+    font-size: clamp(2.3rem, 4vw, 3.7rem);
+    font-style: italic;
+}
+
+h3 {
+    font-size: 1.8rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 3px solid var(--plum);
+    outline-offset: 4px;
+}
+
+.eyebrow {
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.primary-button,
+.add-button,
+.bag-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    padding: .8rem 1.5rem;
+    border: 1px solid var(--plum);
+    border-radius: 100px;
+    font-size: .9rem;
+    font-weight: 500;
+    text-align: center;
+    transition: background .25s, color .25s, box-shadow .25s;
+}
+
+.primary-button {
+    background: var(--plum);
+    color: white;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: #704b6c;
+    box-shadow: var(--shadow);
+}
+
+.add-button,
+.bag-button {
+    background: transparent;
+    color: var(--plum);
+}
+
+.add-button:hover:not(:disabled),
+.bag-button:hover,
+.add-button[aria-pressed='true'] {
+    background: var(--plum);
+    color: white;
+}
+
+/* 2. Announcement and navigation */
+.announcement-bar {
+    background: linear-gradient(90deg, var(--lavender), var(--rose));
+    text-align: center;
+    padding: .5rem 1rem;
+    font-size: .8rem;
+}
+
+.announcement-bar p {
+    margin: 0;
+}
+
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: .9rem clamp(1rem, 5vw, 5rem);
+    background: var(--pearl);
+}
+
+.nav-links,
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: .9rem;
+}
+
+.nav-links a:hover,
+.footer-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+
+.logo {
+    font-family: var(--heading);
+    font-size: 3rem;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.navbar .bag-button {
+    justify-self: end;
+}
+
+/* 3. Hero: image and text occupy the same grid cell */
+.hero {
+    display: grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 520px;
+    padding: 4rem 1.5rem;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-content {
+    width: min(100%, 760px);
+    padding: clamp(1.5rem, 5vw, 4rem);
+    text-align: center;
+    background: rgba(255, 247, 251, .88);
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: 2rem;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+    animation: arrive .9s ease-out both;
+}
+
+.hero-description {
+    max-width: 35rem;
+    margin: 1rem auto 1.7rem;
+}
+
+/* 4. Collection and product cards */
+.collection-section {
+    max-width: 1280px;
+    margin: auto;
+    padding: 5rem clamp(1rem, 4vw, 3rem);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+}
+
+.section-description {
+    font-family: var(--heading);
+    font-size: 1.55rem;
+    font-style: italic;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 1.3rem;
+    box-shadow: var(--shadow);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(80, 51, 79, .15);
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.product-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.product-content h3 {
+    font-size: 2.5rem;
+    font-style: italic;
+    margin-bottom: .25rem;
+}
+
+.product-benefit {
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+}
+
+.product-description {
+    font-size: .95rem;
+    flex: 1;
+}
+
+.product-details {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: .8rem 0;
+    margin: .5rem 0 1.2rem;
+    font-size: .9rem;
+}
+
+.product-details summary {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.product-details p {
+    margin: .65rem 0 0;
+    color: var(--muted-plum);
+    font-style: italic;
+}
+
+.add-button {
+    width: 100%;
+}
+
+/* 5. Visible shopping collection */
+.shopping-collection {
+    padding: 3rem clamp(1rem, 5vw, 4rem);
+    margin: 0 auto 4rem;
+    max-width: 1000px;
+    width: calc(100% - 2rem);
+    text-align: center;
+    background: linear-gradient(135deg, #fff, #f5e6ef, #eee7f5);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+#collection-items {
+    max-width: 720px;
+    margin: 0 auto 1.5rem;
+    text-align: left;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--muted-plum);
+    font-style: italic;
+    padding: 1.5rem;
+}
+
+/* These classes can be used for items generated by JavaScript later. */
+.collection-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: .8rem;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+}
+
+.collection-item p {
+    margin: .25rem 0;
+}
+
+.remove-button {
+    border: 0;
+    background: transparent;
+    color: var(--plum);
+    text-decoration: underline;
+}
+
+.collection-total {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+}
+
+.collection-total h3 {
+    font-size: 1.6rem;
+}
+
+#total-investment {
+    font-weight: 700;
+}
+
+.collection-note {
+    margin: 1rem 0 .5rem;
+    font-family: var(--heading);
+    font-size: 1.3rem;
+    font-style: italic;
+}
+
+.transaction-disclaimer {
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+/* 6. Visible transformation summary */
+.transformation-summary {
+    padding: 4rem 1rem;
+    background: linear-gradient(135deg, #f9e9f1, #f2edf9, #eaf5f8);
+    text-align: center;
+}
+
+.transformation-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.transformation-receipt {
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid var(--gold);
+    border-radius: 1rem;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    margin: 2rem auto;
+    max-width: 640px;
+    text-align: left;
+    box-shadow: var(--shadow);
+}
+
+.receipt-section,
+.identity-inventory {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.receipt-section:first-child {
+    padding-top: 0;
+}
+
+.identity-inventory {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.transformation-receipt ul {
+    margin: .5rem 0;
+    padding-left: 1.4rem;
+    overflow-wrap: anywhere;
+}
+
+#surrendered-qualities li.surrendered {
+    text-decoration: line-through;
+    color: var(--muted-plum);
+}
+
+#remaining-count {
+    font-family: var(--heading);
+    font-size: 2rem;
+    margin-bottom: .3rem;
+}
+
+#identity-progress {
+    display: block;
+    width: 100%;
+    height: .8rem;
+    margin-bottom: 1rem;
+    border: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    appearance: none;
+    background: var(--rose);
+    accent-color: var(--plum);
+}
+
+#identity-progress::-webkit-progress-bar {
+    background: var(--rose);
+    border-radius: 1rem;
+}
+
+#identity-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #b78e9e, var(--plum));
+    border-radius: 1rem;
+}
+
+#identity-progress::-moz-progress-bar {
+    background: var(--plum);
+    border-radius: 1rem;
+}
+
+.final-message {
+    margin: 2.5rem auto 1.5rem;
+}
+
+.final-message h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+/* 7. Philosophy and footer */
+.philosophy-section {
+    padding: 5rem 1.5rem;
+    background: linear-gradient(120deg, var(--lavender), #f8e2eb, #edf5f6);
+    text-align: center;
+}
+
+.philosophy-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.philosophy-message {
+    font-family: var(--heading);
+    font-size: 1.6rem;
+    font-style: italic;
+}
+
+.brand-signature {
+    font-family: var(--heading);
+    font-size: 1.7rem;
+    font-style: italic;
+}
+
+.site-footer {
+    text-align: center;
+    background: #f3dce7;
+    padding: 3rem 1.5rem 2rem;
+}
+
+.footer-brand .logo {
+    display: inline-block;
+    margin-bottom: .6rem;
+}
+
+.footer-links {
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.artwork-info {
+    max-width: 800px;
+    border-top: 1px solid #cfb2c7;
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    font-size: .82rem;
+    color: var(--muted-plum);
+}
+
+/* 8. Responsive design and motion */
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .nav-links {
+        gap: .8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        grid-template-columns: 1fr 1fr;
+        gap: .8rem;
+    }
+
+    .navbar .logo {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+    }
+
+    .navbar .bag-button {
+        grid-column: 2;
+        grid-row: 1;
+        padding: .6rem .85rem;
+    }
+
+    .nav-links {
+        grid-column: 1 / -1;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 600px;
+        min-height: 80svh;
+        padding: 2rem 1rem;
+    }
+
+    .hero-content {
+        padding: 2rem 1.15rem;
+    }
+
+    .collection-section,
+    .philosophy-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-content {
+        padding: 1.25rem;
+    }
+
+    .collection-item {
+        flex-wrap: wrap;
+    }
+
+    .shopping-collection {
+        padding: 2rem 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
